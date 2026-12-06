@@ -1,5 +1,7 @@
 # CROM GLSP Diagram Editor
 
+The initial version of this editor was developed by Nick Ruider as part of an internship module at TU Dresden.
+
 This project provides a diagram editor for **Compartment Role Object Models (CROM)**, built using the [Eclipse GLSP](https://github.com/eclipse-glsp/glsp) framework. It includes:
 
 - 🖥️ A **Java-based GLSP server** for handling diagram-specific logic
