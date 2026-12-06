@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<genmodel:GenModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+    xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel" modelDirectory="/crom.metamodel/src-gen" editDirectory="/crom.metamodel/src-gen/edit"
+    editorDirectory="/crom.metamodel/src-gen/src-gen/editor" modelPluginID="crom"
+    modelName="Crom_l1_composed_id" rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container"
+    testsDirectory="/crom.metamodel/src-gen/tests" importerID="org.eclipse.emf.importer.ecore"
+    minimalReflectiveMethods="false" complianceLevel="17.0" copyrightFields="false"
+    editPluginID="crom" testsPluginID="crom" operationReflection="true" importOrganizing="true">
+  <foreignModel>crom_l1_composed_id.ecore</foreignModel>
+  <genPackages prefix="Crom" basePackage="de.tu_dresden.inf.st.crom.metamodel" disposableProviderFactory="true"
+      ecorePackage="crom_l1_composed_id.ecore#/">
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="crom_l1_composed_id.ecore#//Direction">
+      <genEnumLiterals ecoreEnumLiteral="crom_l1_composed_id.ecore#//Direction/Undirected"/>
+      <genEnumLiterals ecoreEnumLiteral="crom_l1_composed_id.ecore#//Direction/FirstToSecond"/>
+      <genEnumLiterals ecoreEnumLiteral="crom_l1_composed_id.ecore#//Direction/SecondToFirst"/>
+    </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="crom_l1_composed_id.ecore#//Parthood">
+      <genEnumLiterals ecoreEnumLiteral="crom_l1_composed_id.ecore#//Parthood/Unconstrained"/>
+      <genEnumLiterals ecoreEnumLiteral="crom_l1_composed_id.ecore#//Parthood/ExclusivePart"/>
+      <genEnumLiterals ecoreEnumLiteral="crom_l1_composed_id.ecore#//Parthood/SharablePart"/>
+      <genEnumLiterals ecoreEnumLiteral="crom_l1_composed_id.ecore#//Parthood/EssentialPart"/>
+      <genEnumLiterals ecoreEnumLiteral="crom_l1_composed_id.ecore#//Parthood/MandatoryPart"/>
+      <genEnumLiterals ecoreEnumLiteral="crom_l1_composed_id.ecore#//Parthood/InseparablePart"/>
+    </genEnums>
+    <genClasses image="false" ecoreClass="crom_l1_composed_id.ecore#//Identifiable">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute crom_l1_composed_id.ecore#//Identifiable/id"/>
+    </genClasses>
+    <genClasses image="false" ecoreClass="crom_l1_composed_id.ecore#//NamedElement">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute crom_l1_composed_id.ecore#//NamedElement/name"/>
+    </genClasses>
+    <genClasses image="false" ecoreClass="crom_l1_composed_id.ecore#//ModelElement"/>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//Model">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//Model/elements"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//Model/relations"/>
+    </genClasses>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//RigidType"/>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//Group"/>
+    <genClasses image="false" ecoreClass="crom_l1_composed_id.ecore#//Relation">
+      <genOperations ecoreOperation="crom_l1_composed_id.ecore#//Relation/getSource"/>
+      <genOperations ecoreOperation="crom_l1_composed_id.ecore#//Relation/getTarget"/>
+    </genClasses>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//Parameter"/>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//Operation">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//Operation/params"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute crom_l1_composed_id.ecore#//Operation/operation"/>
+      <genFeatures property="None" notify="false" createChild="false" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//Operation/owner"/>
+    </genClasses>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//Attribute">
+      <genFeatures property="None" notify="false" createChild="false" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//Attribute/owner"/>
+    </genClasses>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//Type">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//Type/attributes"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//Type/operations"/>
+    </genClasses>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//DataType">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute crom_l1_composed_id.ecore#//DataType/serializable"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//DataType/tr_extends"/>
+    </genClasses>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//NaturalType">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//NaturalType/tr_extends"/>
+    </genClasses>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//CompartmentType">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//CompartmentType/parts"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//CompartmentType/relationships"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//CompartmentType/constraints"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//CompartmentType/tr_extends"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//CompartmentType/contains"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//CompartmentType/fulfillments"/>
+    </genClasses>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//AntiRigidType"/>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//RoleType">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//RoleType/tr_extends"/>
+    </genClasses>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//Relationship">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//Relationship/first"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//Relationship/second"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute crom_l1_composed_id.ecore#//Relationship/direction"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//Relationship/tr_constraints"/>
+    </genClasses>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//Fulfillment">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//Fulfillment/filled"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//Fulfillment/filler"/>
+    </genClasses>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//Inheritance"/>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//Constraint"/>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//RoleConstraint">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//RoleConstraint/first"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//RoleConstraint/second"/>
+    </genClasses>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//RelationshipConstraint"/>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//IntraRelationshipConstraint">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//IntraRelationshipConstraint/relation"/>
+    </genClasses>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//InterRelationshipConstraint">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//InterRelationshipConstraint/first"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//InterRelationshipConstraint/second"/>
+    </genClasses>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//ComplexConstraint">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//ComplexConstraint/targets"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute crom_l1_composed_id.ecore#//ComplexConstraint/expression"/>
+    </genClasses>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//DataInheritance">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//DataInheritance/super"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//DataInheritance/sub"/>
+    </genClasses>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//NaturalInheritance">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//NaturalInheritance/super"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//NaturalInheritance/sub"/>
+    </genClasses>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//CompartmentInheritance">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//CompartmentInheritance/super"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//CompartmentInheritance/sub"/>
+    </genClasses>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//RoleInheritance">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//RoleInheritance/super"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//RoleInheritance/sub"/>
+    </genClasses>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//Place">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute crom_l1_composed_id.ecore#//Place/lower"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute crom_l1_composed_id.ecore#//Place/upper"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//Place/holder"/>
+    </genClasses>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//RelationshipImplication"/>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//RelationshipExclusion"/>
+    <genClasses image="false" ecoreClass="crom_l1_composed_id.ecore#//RelationTarget">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//RelationTarget/incoming"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//RelationTarget/outgoing"/>
+    </genClasses>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//Irreflexive"/>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//Cyclic"/>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//Total"/>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//Acyclic"/>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//Reflexive"/>
+    <genClasses image="false" ecoreClass="crom_l1_composed_id.ecore#//AbstractRole"/>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//RoleGroup">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute crom_l1_composed_id.ecore#//RoleGroup/lower"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute crom_l1_composed_id.ecore#//RoleGroup/upper"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//RoleGroup/elements"/>
+    </genClasses>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//RoleImplication"/>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//RoleEquivalence"/>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//RoleProhibition"/>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//Part">
+      <genFeatures property="None" notify="false" createChild="false" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//Part/whole"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute crom_l1_composed_id.ecore#//Part/lower"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute crom_l1_composed_id.ecore#//Part/upper"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//Part/role"/>
+    </genClasses>
+    <genClasses image="false" ecoreClass="crom_l1_composed_id.ecore#//TypedElement">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//TypedElement/type"/>
+    </genClasses>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//ParthoodConstraint">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute crom_l1_composed_id.ecore#//ParthoodConstraint/kind"/>
+    </genClasses>
+    <genClasses image="false" ecoreClass="crom_l1_composed_id.ecore#//RoleGroupElement"/>
+    <genClasses ecoreClass="crom_l1_composed_id.ecore#//AbstractRoleRef">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference crom_l1_composed_id.ecore#//AbstractRoleRef/ref"/>
+    </genClasses>
+  </genPackages>
+</genmodel:GenModel>

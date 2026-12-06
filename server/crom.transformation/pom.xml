@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>de.tu_dresden.inf.st</groupId>
+    <artifactId>crom.transformation</artifactId>
+    <version>0.0.4</version>
+
+    <url>https://git-st.inf.tu-dresden.de/stgroup/student-projects/2025/mapr-nick-ruider</url>
+
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <name>Nick Ruider</name>
+            <email>nick.ruider@mailbox.tu-dresden.de</email>
+            <organization>Technische Universität Dresden</organization>
+            <organizationUrl>https://tu-dresden.de</organizationUrl>
+        </developer>
+    </developers>
+
+    <scm>
+        <url>https://git-st.inf.tu-dresden.de/stgroup/student-projects/2025/mapr-nick-ruider</url>
+        <connection>scm:git@git-st.inf.tu-dresden.de:stgroup/student-projects/2025/mapr-nick-ruider.git</connection>
+        <developerConnection>scm:git-st.inf.tu-dresden.de:stgroup/student-projects/2025/mapr-nick-ruider.git
+        </developerConnection>
+        <tag>HEAD</tag>
+    </scm>
+
+    <properties>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+        <eclipse.epsilon.version>2.8.0</eclipse.epsilon.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>de.tu_dresden.inf.st</groupId>
+            <artifactId>crom.metamodel</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.epsilon</groupId>
+            <artifactId>org.eclipse.epsilon.common</artifactId>
+            <version>${eclipse.epsilon.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.epsilon</groupId>
+            <artifactId>org.eclipse.epsilon.egl.engine</artifactId>
+            <version>${eclipse.epsilon.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.epsilon</groupId>
+            <artifactId>org.eclipse.epsilon.emc.emf</artifactId>
+            <version>${eclipse.epsilon.version}</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <artifactId>maven-resources-plugin</artifactId>
+                <version>3.3.1</version>
+                <executions>
+                    <execution>
+                        <id>copy-ecore-files</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>copy-resources</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.directory}/ecore-export</outputDirectory>
+                            <resources>
+                                <resource>
+                                    <directory>model</directory>
+                                    <includes>
+                                        <include>**/*.ecore</include>
+                                    </includes>
+                                </resource>
+                            </resources>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>com.mycila</groupId>
+                <artifactId>license-maven-plugin</artifactId>
+                <version>4.3</version>
+
+                <configuration>
+                    <properties>
+                        <owner>Nick Ruider</owner>
+                        <email>nick.ruider@mailbox.tu-dresden.de</email>
+                        <year>2025</year>
+                    </properties>
+                    <licenseSets>
+                        <licenseSet>
+                            <!--suppress UnresolvedMavenProperty -->
+                            <inlineHeader><![CDATA[
+Copyright © ${year} ${owner}. All rights reserved.
+This work is licensed under the terms of the MIT license.
+For a copy, see <https://opensource.org/licenses/MIT>.
+        ]]></inlineHeader>
+
+                            <excludes>
+                                <exclude>**/README</exclude>
+                                <exclude>**/pom.xml</exclude>
+                                <exclude>**/node_modules/**</exclude>
+                                <exclude>**/target/**</exclude>
+                                <exclude>**/*.json</exclude>
+                            </excludes>
+                        </licenseSet>
+                    </licenseSets>
+                </configuration>
+
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>format</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
+  

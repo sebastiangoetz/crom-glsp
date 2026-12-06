@@ -1,0 +1,19 @@
+operation getAllRoleGroups(roleGroup : CROM!RoleGroup) : Sequence(CROM!RoleGroup) {
+    var roleGroups = Sequence{};
+    for (subRoleElement in roleGroup.elements) {
+        var subRole = subRoleElement;
+        if (subRoleElement.isTypeOf(CROM!AbstractRoleRef)) {
+            subRole = subRoleElement.ref;
+        }
+        if (subRole.isTypeOf(CROM!RoleGroup)) {
+            var nested = getAllRoleGroups(subRole);
+            roleGroups.addAll(nested);
+        }
+    }
+    roleGroups.add(roleGroup);
+    return roleGroups;
+}
+
+operation print(message : String) {
+    message.println();
+}

@@ -1,0 +1,194 @@
+{
+  "name": "crom-vscode-extension",
+  "displayName": "CROM GLSP Diagram Editor",
+  "version": "0.0.4",
+  "private": true,
+  "description": "Extension for Compartment Role Object Models GLSP diagrams",
+  "categories": [
+    "Programming Languages"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://git-st.inf.tu-dresden.de/stgroup/student-projects/2025/mapr-nick-ruider.git"
+  },
+  "author": {
+    "name": "Nick Ruider"
+  },
+  "contributors": [
+    {
+      "name": "Nick Ruider",
+      "email": "nick.ruider@mailbox.tu-dresden.de",
+      "url": "https://github.com/xXNicksdaXx"
+    }
+  ],
+  "publisher": "NickRuider",
+  "main": "dist/crom-extension",
+  "workspaces": {
+    "nohoist": [
+      "**/@vscode/codicons",
+      "**/@vscode/codicons/**"
+    ]
+  },
+  "scripts": {
+    "build": "yarn compile && yarn bundle",
+    "bundle": "webpack",
+    "bundle:prod": "webpack --config ./webpack.prod.js",
+    "clean": "rimraf lib dist tsconfig.tsbuildinfo crom-vscode.vsix",
+    "compile": "tsc -b",
+    "lint": "eslint --ext .ts,.tsx ./src",
+    "lint:fix": "eslint --ext .ts,.tsx ./src --fix",
+    "lint:ci": "yarn lint --output-file eslint_report.json --format json",
+    "package": "vsce package --yarn --out crom-vscode.vsix",
+    "watch": "tsc -w",
+    "watch:bundle": "webpack --watch"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "crom.fit",
+        "title": "Fit to Screen",
+        "category": "Diagram",
+        "enablement": "activeCustomEditorId == 'crom.glspDiagram'"
+      },
+      {
+        "command": "crom.exportAsSVG",
+        "title": "Export as SVG",
+        "category": "Diagram",
+        "enablement": "activeCustomEditorId == 'crom.glspDiagram'"
+      },
+      {
+        "command": "crom.newDiagram",
+        "title": "New Compartment Role Object Model",
+        "category": "CROM",
+        "enablement": "activeCustomEditorId == 'crom.glspDiagram'"
+      },
+      {
+        "command": "crom.duplicateDiagram",
+        "title": "Duplicate Diagram",
+        "category": "CROM",
+        "enablement": "activeCustomEditorId == 'crom.glspDiagram' || resourceExtname == .crom"
+      },
+      {
+        "command": "crom.transformation",
+        "title": "Transform CROM",
+        "category": "CROM",
+        "enablement": "activeCustomEditorId == 'crom.glspDiagram'"
+      }
+    ],
+    "customEditors": [
+      {
+        "viewType": "crom.glspDiagram",
+        "displayName": "Compartment Role Object Model Diagram Editor",
+        "selector": [
+          {
+            "filenamePattern": "*.crom"
+          }
+        ]
+      }
+    ],
+    "keybindings": [
+      {
+        "key": "alt+f",
+        "mac": "alt+f",
+        "command": "crom.fit",
+        "when": "activeCustomEditorId == 'crom.glspDiagram'"
+      },
+      {
+        "key": "ctrl+a",
+        "mac": "ctrl+a",
+        "command": "crom.selectAll",
+        "when": "activeCustomEditorId == 'crom.glspDiagram'"
+      },
+      {
+        "key": "alt+e",
+        "mac": "alt+e",
+        "command": "crom.exportAsSVG",
+        "when": "activeCustomEditorId == 'crom.glspDiagram'"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "submenu": "crom.editor.title",
+          "group": "bookmarks"
+        }
+      ],
+      "crom.editor.title": [
+        {
+          "command": "crom.fit",
+          "group": "navigation",
+          "when": "activeCustomEditorId == 'crom.glspDiagram'"
+        },
+        {
+          "command": "crom.exportAsSVG",
+          "when": "activeCustomEditorId == 'crom.glspDiagram'"
+        },
+        {
+          "command": "crom.duplicateDiagram",
+          "when": "activeCustomEditorId == 'crom.glspDiagram'"
+        },
+        {
+          "command": "crom.transformation",
+          "when": "activeCustomEditorId == 'crom.glspDiagram'"
+        }
+      ],
+      "file/newFile": [
+        {
+          "command": "crom.newDiagram",
+          "when": "true",
+          "group": "navigation@1"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "crom.newDiagram",
+          "when": "true",
+          "group": "navigation@1"
+        },
+        {
+          "command": "crom.duplicateDiagram",
+          "when": "resourceExtname == .crom",
+          "group": "z_crom@98"
+        },
+        {
+          "command": "crom.transformation",
+          "when": "activeCustomEditorId == 'crom.glspDiagram'",
+          "group": "z_crom@99"
+        }
+      ]
+    },
+    "submenus": [
+      {
+        "id": "crom.editor.title",
+        "label": "Diagram"
+      }
+    ]
+  },
+  "activationEvents": [
+    "onStartupFinished",
+    "workspaceContains:**/*.crom"
+  ],
+  "dependencies": {
+    "@vscode/codicons": "^0.0.35"
+  },
+  "devDependencies": {
+    "@eclipse-glsp/vscode-integration": "2.5.0",
+    "@types/node": "^18.11.9",
+    "@types/vscode": "^1.80.0",
+    "@vscode/vsce": "^2.19.0",
+    "copy-webpack-plugin": "^13.0.1",
+    "crom-vscode-commands": "0.0.4",
+    "crom-vscode-webview": "0.0.4",
+    "ts-loader": "^9.5.4",
+    "webpack": "^5.102.1",
+    "webpack-cli": "^5.1.4",
+    "webpack-merge": "^5.10.0"
+  },
+  "optionalDependencies": {
+    "bufferutil": "^4.0.9",
+    "utf-8-validate": "^6.0.5"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  }
+}

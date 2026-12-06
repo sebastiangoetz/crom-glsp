@@ -1,0 +1,33 @@
+{
+  "extends": "@eclipse-glsp/ts-config",
+  "include": [],
+  "compilerOptions": {
+    "composite": true
+  },
+  "references": [
+    {
+      "path": "./packages/crom-common"
+    },
+    {
+      "path": "./packages/crom-sprotty"
+    },
+    {
+      "path": "./packages/crom-command-contribution"
+    },
+    {
+      "path": "./packages/crom-vscode-commands"
+    },
+    {
+      "path": "./crom-theia/extension"
+    },
+    {
+      "path": "./crom-theia/crom-browser-app"
+    },
+    {
+      "path": "./crom-vscode/extension"
+    },
+    {
+      "path": "./crom-vscode/webview"
+    }
+  ]
+}

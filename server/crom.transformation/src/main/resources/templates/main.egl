@@ -1,0 +1,29 @@
+[% import "naturalType.egl"; %]
+[% import "dataType.egl"; %]
+[% import "compartmentType.egl"; %]
+[% import "util.eol"; %]
+using Contexts    # has to be installed using Julia REPL, see https://github.com/cgutsche/Contexts.jl
+
+# ---------------------------------------------------------------------------
+# DISCLAIMER:
+# This Julia file is automatically generated.
+# It may not be valid out of the box due to further constraints.
+# Inheritance between model elements is supported through a mix of inheritance and composition of types. (exception: CompartmentInheritance is not supported)
+# Role Groups are represented similarly to CompartmentTypes as dynamic teams. Constraints of Role Groups are only partially supported.
+# Manual adjustments may be necessary to achieve the desired behavior.
+# Please check the TODO comments for any manual adjustments that may be necessary.
+# There may be errors due to wrong sequence of instantiations that need to be fixed manually.
+# Note: The transformation did NOT include role constraints or intra-relationship constraints.
+# ---------------------------------------------------------------------------
+
+[% for (naturalType in CROM!NaturalType.all()) { %]
+[%=naturalType.createNaturalType()%]
+[% } %]
+[% for (dataType in CROM!DataType.all()) { %]
+   [% if (not(isHiddenType(dataType))) { %]
+[%=dataType.createDataType()%]
+   [% } %]
+[% } %]
+[% for (compartmentType in CROM!CompartmentType.all()) { %]
+[%=compartmentType.createCompartmentType()%]
+[% } %]

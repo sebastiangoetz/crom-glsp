@@ -1,0 +1,62 @@
+{
+  "name": "crom-client",
+  "version": "0.0.4",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://git-st.inf.tu-dresden.de/stgroup/student-projects/2025/mapr-nick-ruider.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Nick Ruider"
+  },
+  "contributors": [
+    {
+      "name": "Nick Ruider",
+      "email": "nick.ruider@mailbox.tu-dresden.de",
+      "url": "https://github.com/xXNicksdaXx"
+    }
+  ],
+  "workspaces": [
+    "packages/*",
+    "crom-theia/*",
+    "crom-vscode/*"
+  ],
+  "scripts": {
+    "all": "yarn clean && yarn install --ignore-scripts && yarn lint && yarn build",
+    "build": "lerna run build",
+    "build:theia": "yarn crom-common build && yarn sprotty build && yarn theia-command-contribution build && yarn theia-extension build && yarn theia-browser-app build",
+    "build:vs-code": "yarn crom-common build && yarn sprotty build && yarn vscode-commands build && yarn vs-code-webview build && yarn vs-code-extension build",
+    "check:theia-version": "theia check:theia-version",
+    "clean": "lerna run clean",
+    "crom-common": "yarn --cwd packages/crom-common",
+    "lint": "lerna run lint",
+    "lint:fix": "lerna run lint:fix",
+    "lint:ci": "lerna run lint:ci",
+    "sprotty": "yarn --cwd packages/crom-sprotty",
+    "package": "yarn sprotty build && yarn vs-code-webview bundle:prod && yarn vs-code-extension bundle:prod && yarn vs-code-extension package",
+    "prepare": "yarn build",
+    "theia-browser-app": "yarn --cwd crom-theia/crom-browser-app",
+    "theia-command-contribution": "yarn --cwd packages/crom-command-contribution",
+    "theia-extension": "yarn --cwd crom-theia/extension",
+    "vscode-commands": "yarn --cwd packages/crom-vscode-commands",
+    "vs-code-extension": "yarn --cwd crom-vscode/extension",
+    "vs-code-webview": "yarn --cwd crom-vscode/webview",
+    "watch:theia": "concurrently \"yarn theia-extension watch\" \"yarn theia-browser-app watch\"",
+    "watch:vs-code": "concurrently \"yarn vs-code-webview watch\" \"yarn vs-code-extension watch\""
+  },
+  "devDependencies": {
+    "@eclipse-glsp/config": "2.5.0",
+    "@types/node": "20.x",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.37.0",
+    "eslint-plugin-header": "^3.1.1",
+    "lerna": "^9.0.0",
+    "rimraf": "5.0.10",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20 <27",
+    "yarn": ">=1.7.0 <2"
+  }
+}

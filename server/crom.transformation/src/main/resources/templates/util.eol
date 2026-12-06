@@ -1,0 +1,76 @@
+operation getJuliaType(type : CROM!Type) : String {
+  var name = type.name;
+  switch (name) {
+    case "String": return "String";
+    case "String[]": return "Vector{String}";
+    case "Character": return "Char";
+    case "Character[]": return "Vector{Char}";
+    case "char": return "Char";
+    case "char[]": return "Vector{Char}";
+    case "Byte": return "UInt8";
+    case "Byte[]": return "Vector{UInt8}";
+    case "byte": return "UInt8";
+    case "byte[]": return "Vector{UInt8}";
+    case "Short": return "Int16";
+    case "Short[]": return "Vector{Int16}";
+    case "short": return "Int16";
+    case "short[]": return "Vector{Int16}";
+    case "Integer": return "Int32";
+    case "Integer[]": return "Vector{Int32}";
+    case "int": return "Int32";
+    case "int[]": return "Vector{Int32}";
+    case "Long": return "Int64";
+    case "Long[]": return "Vector{Int64}";
+    case "long": return "Int64";
+    case "long[]": return "Vector{Int64}";
+    case "Float": return "Float32";
+    case "Float[]": return "Vector{Float32}";
+    case "float": return "Float32";
+    case "float[]": return "Vector{Float32}";
+    case "Double": return "Float64";
+    case "Double[]": return "Vector{Float64}";
+    case "double": return "Float64";
+    case "double[]": return "Vector{Float64}";
+    case "BigInteger": return "BigInt";
+    case "BigInteger[]": return "Vector{BigInt}";
+    case "BigDecimal": return "BigFloat";
+    case "BigDecimal[]": return "Vector{BigFloat}";
+    case "Boolean": return "Bool";
+    case "Boolean[]": return "Vector{Bool}";
+    case "boolean": return "Bool";
+    case "boolean[]": return "Vector{Bool}";
+    case "Date": return "Date";
+    case "Date[]": return "Vector{Date}";
+    case "LocalDate": return "Date";
+    case "LocalDate[]": return "Vector{Date}";
+    case "LocalDateTime": return "DateTime";
+    case "LocalDateTime[]": return "Vector{DateTime}";
+    case "LocalTime": return "Time";
+    case "LocalTime[]": return "Vector{Time}";
+    case "Object": return "Any";
+    case "Object[]": return "Vector{Any}";
+    case "Void": return "Nothing";
+    case "Void[]": return "Vector{Nothing}";
+    case "void": return "Nothing";
+    case "void[]": return "Vector{Nothing}";
+    default: return name;
+  }
+}
+
+operation isHiddenType(type : CROM!Type) : Boolean {
+  if (type.id.startsWith("hidden")) {
+      return true;
+  } else {
+      return false;
+  }
+}
+
+operation getMultiplicity(lower: Integer, upper: Integer) : String {
+    var lowerStr = lower >= 0 ? lower.toString() : "Inf";
+    var upperStr = upper >= 0 ? upper.toString() : "Inf";
+    if (lowerStr == upperStr) {
+        return "[" + lowerStr + "]";
+    } else {
+        return "[" + lowerStr + " .. " + upperStr + "]";
+    }
+}

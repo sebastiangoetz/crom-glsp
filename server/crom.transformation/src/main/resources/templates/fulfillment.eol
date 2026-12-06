@@ -1,0 +1,10 @@
+operation AbstractRole getFillerNames() : String {
+    var incomingRelations = self.incoming;
+    var fulfillmentRelations = incomingRelations.select(r | r.isTypeOf(Fulfillment));
+    var fillers = fulfillmentRelations.collect(r | r.filler);
+    if (fillers.isEmpty()) {
+        return "";
+    }
+    var names = fillers.collect(f | f.name);
+    return names.concat(", ");
+}

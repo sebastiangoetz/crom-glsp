@@ -1,0 +1,51 @@
+{
+  "name": "crom-browser-app",
+  "version": "0.0.4",
+  "private": true,
+  "scripts": {
+    "build": "theia build --mode development",
+    "build:prod": "theia build",
+    "clean": "rimraf lib src-gen gen-webpack.config.js gen-webpack.node.config.js",
+    "rebuild": "theia rebuild:browser --cacheRoot ../..",
+    "start": "theia start --GLSP_SERVER_PORT=5007 --root-dir=../../workspace",
+    "start:external": "theia start --GLSP_SERVER_PORT=5007 --root-dir=../../workspace --glspDebug",
+    "watch": "theia build --watch --mode development"
+  },
+  "dependencies": {
+    "@theia/core": "~1.64.0",
+    "@theia/editor": "~1.64.0",
+    "@theia/filesystem": "~1.64.0",
+    "@theia/markers": "~1.64.0",
+    "@theia/messages": "~1.64.0",
+    "@theia/monaco": "~1.64.0",
+    "@theia/navigator": "~1.64.0",
+    "@theia/preferences": "~1.64.0",
+    "@theia/process": "~1.64.0",
+    "@theia/terminal": "~1.64.0",
+    "@theia/workspace": "~1.64.0",
+    "crom-theia-extension": "0.0.4"
+  },
+  "devDependencies": {
+    "@theia/cli": "~1.64.0"
+  },
+  "optionalDependencies": {
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "theia": {
+    "target": "browser",
+    "frontend": {
+      "config": {
+        "applicationName": "CROM Browser App",
+        "applicationVersion": "0.0.4",
+        "defaultTheme": "light",
+        "reloadOnReconnect": true
+      }
+    },
+    "backend": {
+      "config": {
+        "frontendConnectionTimeout": 86400000
+      }
+    }
+  }
+}

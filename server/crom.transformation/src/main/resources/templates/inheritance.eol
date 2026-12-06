@@ -1,0 +1,36 @@
+operation RelationTarget getSuperTypeName() : String {
+    var outgoingRelations = self.outgoing;
+    var inheritanceRelations = outgoingRelations.select(r | r.isTypeOf(NaturalInheritance)
+                                                         or r.isTypeOf(DataInheritance)
+                                                         or r.isTypeOf(RoleInheritance)
+                                                         or r.isTypeOf(CompartmentInheritance));
+    var superTypes = inheritanceRelations.collect(r | r.super);
+    if (superTypes.isEmpty()) {
+        return "";
+    }
+    return superTypes.collect(f | f.name).asSequence().first();
+}
+
+operation RelationTarget getSuperTypeAttributes() : Sequence(Attribute) {
+    var outgoingRelations = self.outgoing;
+    var inheritanceRelations = outgoingRelations.select(r | r.isTypeOf(NaturalInheritance)
+                                                         or r.isTypeOf(DataInheritance)
+                                                         or r.isTypeOf(RoleInheritance)
+                                                         or r.isTypeOf(CompartmentInheritance));
+    var superTypes = inheritanceRelations.collect(r | r.super);
+    if (superTypes.isEmpty()) {
+        return Sequence{};
+    }
+    var superType = superTypes.asSequence().first();
+    return superType.getSuperTypeAttributes() + superType.attributes;
+}
+
+operation RelationTarget getSubTypeNames() : Sequence(String) {
+    var incomingRelations = self.incoming;
+    var inheritanceRelations = incomingRelations.select(r | r.isTypeOf(NaturalInheritance)
+                                                         or r.isTypeOf(DataInheritance)
+                                                         or r.isTypeOf(RoleInheritance)
+                                                         or r.isTypeOf(CompartmentInheritance));
+    var subTypes = inheritanceRelations.collect(r | r.super);    
+    return subTypes.collect(f | f.name).asSequence();
+}

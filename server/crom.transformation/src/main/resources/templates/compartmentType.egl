@@ -1,0 +1,52 @@
+[% import "attribute.egl"; %]
+[% import "operation.egl"; %]
+[% import "roleType.egl"; %]
+[% import "roleGroup.egl"; %]
+[% import "roleGroup.eol"; %]
+[% 
+@template
+operation CompartmentType createCompartmentType() { %]
+[% for (part in self.parts) { 
+    for (role in part.role) {
+ if (role.isTypeOf(RoleType) and role.getSubTypeNames().size() > 0) { %]
+abstract type Abstract[%= role.name %][% if (role.getSuperTypeName() != "") { %] <: Abstract[%= role.getSuperTypeName() %][% } else { %] <: Role [% } %] end
+[% }
+if (role.isTypeOf(RoleGroup)) { 
+    for (roleGroup in getAllRoleGroups(role)) { %]
+[%= roleGroup.createRoleGroup(part.lower, part.upper) %]
+[% } } } } %]
+
+@newDynamicTeam [%= self.name %] begin
+    @IDAttribute [%= self.name.firstToLowerCase() %]Id::Int32
+
+    [% if (self.attributes.size() > 0) { %]
+    @relationalAttributes begin
+        [% for (attribute in self.attributes) { %]
+        [%= attribute.createAttribute() %]
+        [% } %]
+    end
+
+    [% } %]
+    [% if (self.parts.collect(p | (p.lower == null ? 0 : p.lower)).sum() < 2 or self.parts.size() < 2) { %]
+    # TODO: Check, there may be a problem that dynamic teams must have at least two roles.
+    [% } %]
+    [% for (part in self.parts) { 
+        for (role in part.role) { 
+            if (role.isTypeOf(RoleType)) { %]
+    [%= role.createRoleType(part.lower, part.upper) %]
+            [% } else if (role.isTypeOf(RoleGroup)) { %]
+    [%= role.createRoleGroupLink(1, 1) %]
+            [% } 
+        } 
+    } %]
+end
+[% for (op in self.operations) { %]
+
+[%= op.createOperation(self) %]
+[% } %]
+[% for (part in self.parts) { for (role in part.role) { if (role.isTypeOf(RoleType)) { for (op in role.operations) { %]
+
+[%= op.createOperation(role) %]
+[% } } } } %]
+[%= "\n" %]
+[% } %]

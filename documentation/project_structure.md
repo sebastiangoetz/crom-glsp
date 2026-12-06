@@ -1,0 +1,392 @@
+# CROM GLSP Project Structure
+
+## Overview
+
+The CROM GLSP Diagram Editor is a comprehensive, modular project built on the Eclipse GLSP framework. It provides a complete diagram editing solution for Compartment Role Object Models (CROM) with support for multiple IDE integrations and deployment scenarios.
+
+## Root Level Structure
+
+```text
+mapr-nick-ruider/
+├── client/                      # TypeScript/JavaScript client applications
+├── documentation/               # Project documentation
+├── server/                      # Java GLSP server implementation
+├── build.ps1                    # Windows build script
+├── build.sh                     # Linux/macOS build script
+├── LICENSE                      # MIT License
+└── README.md                    # Main project documentation
+```
+
+## Server Component (`server/`)
+
+**Language**: Java
+**Purpose**: Handles diagram-specific logic, model management, and server-side operations
+**Framework**: Eclipse GLSP Server, Eclipse EMF, Eclipse Epsilon
+
+### Root Structure
+
+```text
+server/
+├── pom.xml                     # Parent Maven configuration
+├── README.md                   # Server documentation
+├── crom.glsp/                  # GLSP server implementation
+├── crom.metamodel/             # EMF metamodel definitions
+└── crom.transformation/        # Model transformation engine
+```
+
+### GLSP Server (`server/crom.glsp/`)
+
+**Purpose**: Eclipse GLSP server implementation for diagram editing
+
+```text
+crom.glsp/
+├── src/
+│   └── main/
+│       └── java/
+│           └── de/tu_dresden/inf/st/crom/glsp/
+│               ├── actions/           # Custom action handlers
+│               │   ├── TransformationAction.java
+│               │   ├── TransformationActionHandler.java
+│               │   └── TransformationResponseAction.java
+│               ├── gmodel/            # Graphical model factory
+│               ├── handler/           # Operation handlers
+│               │   ├── Create*Handler.java  # Creation handlers
+│               │   ├── CromDeleteNodeHandler.java
+│               │   └── CromLabelEditHandler.java
+│               ├── launch/            # Server launcher
+│               ├── palette/           # Palette provider
+│               └── CromDiagramModule.java  # Main DI module
+├── target/                     # Maven build output
+│   └── crom.glsp-0.0.4-glsp.jar     # Executable server JAR
+├── pom.xml                     # Maven configuration
+└── README.md                   # Module documentation
+```
+
+### Metamodel (`server/crom.metamodel/`)
+
+**Purpose**: EMF-based CROM metamodel definition
+
+```text
+crom.metamodel/
+├── model/
+│   ├── crom_l1_composed_id.ecore      # CROM metamodel (Ecore)
+│   └── crom_l1_composed_id.genmodel   # EMF generation model
+├── src-gen/                    # Generated EMF code
+│   └── de/tu_dresden/inf/st/crom/metamodel/l1_composed_id/
+│       ├── AbstractRole.java
+│       ├── CompartmentType.java
+│       ├── CromFactory.java
+│       ├── CromPackage.java
+│       ├── Model.java
+│       ├── NaturalType.java
+│       └── ... (other model classes)
+├── build.properties            # Build configuration
+├── plugin.xml                  # OSGi plugin definition
+└── pom.xml                     # Maven configuration
+```
+
+### Transformation (`server/crom.transformation/`)
+
+**Purpose**: Model-to-code transformation using Eclipse Epsilon
+
+```text
+crom.transformation/
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── de/tu_dresden/inf/st/crom/transformation/
+│   │   │       ├── CromToContextsJlGenerator.java  # Julia code generator
+│   │   │       └── ResourceLoader.java             # Resource utilities
+│   │   └── resources/
+│   │       └── templates/
+│   │           ├── main.egl                  # Main EGL template
+│   │           ├── naturalType.egl           # Natural type templates
+│   │           ├── compartmentType.egl       # Compartment templates
+│   │           ├── roleType.egl              # Role type templates
+│   │           ├── relationship.egl          # Relationship templates
+│   │           ├── util.eol                  # Utility operations
+│   │           └── ... (other templates)
+└── pom.xml                     # Maven configuration
+```
+
+### Server Architecture
+
+#### Main Entry Points
+
+-   **`CromDiagramModule.java`**: Main dependency injection and configuration module
+-   **Handler Package**: Implements handlers for diagram actions (create, update, delete operations)
+-   **Actions Package**: Custom GLSP actions including transformation support
+-   **GModel Package**: Contains graphical model factory
+-   **Launch Package**: Server launcher and configuration
+
+#### Model and Generated Code
+
+The CROM metamodel in `crom.metamodel/model/` is adapted from [Thomas Kühn's CROM project](https://github.com/Eden-06/CROM).
+It defines the structure and semantics of Compartment Role Object Models through `.ecore` and `.genmodel` files.
+
+The `src-gen/` directory holds Java code automatically generated by EMF from the metamodel.
+This generated code provides model classes, factories, and utilities used by the server to manage CROM instances and support diagram operations.
+
+#### Transformation Engine
+
+The `crom.transformation` module provides model-to-code transformation using Eclipse Epsilon:
+
+-   **EGL (Epsilon Generation Language)**: Template-based code generation
+-   **EOL (Epsilon Object Language)**: Model query and manipulation
+-   **Target Languages**: Currently supports Julia via Contexts.jl
+-   **Extensible**: Template-based architecture allows easy addition of new target languages
+
+## Client Component (`client/`)
+
+**Language**: TypeScript/JavaScript
+**Purpose**: Provides client-side applications and IDE integrations
+**Framework**: Sprotty, GLSP Client, Lerna (monorepo management)
+
+### Root Client Structure
+
+```text
+client/
+├── crom-theia/                # Theia browser app and extension
+│   ├── crom-browser-app/      # Standalone Theia application
+│   └── extension/             # Theia extension
+├── crom-vscode/               # VS Code extension
+│   ├── extension/             # Extension host process
+│   └── webview/               # Webview diagram editor
+├── packages/                  # Shared packages and core components
+│   ├── crom-common/           # Shared types and utilities
+│   ├── crom-command-contribution/  # Theia command handlers
+│   ├── crom-sprotty/          # Core diagram rendering
+│   └── crom-vscode-commands/  # VS Code command handlers
+├── workspace/                 # Example workspace with CROM files
+├── lerna.json                 # Lerna monorepo configuration
+├── package.json               # Root package configuration
+├── tsconfig.eslint.json       # ESLint TypeScript configuration
+└── tsconfig.json              # TypeScript configuration
+```
+
+## Shared Packages (`client/packages/`)
+
+### CROM Common Package (`client/packages/crom-common/`)
+
+**Purpose**: Shared types, constants, and utilities for all client applications
+
+```text
+crom-common/
+├── src/
+│   ├── actions/                        # GLSP actions
+│   │   ├── transformation-action.ts
+│   │   └── transformation-response-action.ts
+│   ├── form-data/                      # UI constants
+│   │   └── form-data.ts                # User prompts and messages
+│   ├── templates/                      # File templates
+│   │   ├── crom-file-template.ts
+│   │   └── notation-file-template.ts
+│   ├── crom-model-types.ts             # Type definitions
+│   └── index.ts                        # Package exports
+└── package.json
+```
+
+### CROM Sprotty Package (`client/packages/crom-sprotty/`)
+
+**Purpose**: Core diagram rendering and interaction logic
+
+```text
+crom-sprotty/
+├── css/                         # Diagram styling
+│   └── diagram.css
+├── src/
+│   ├── features/                # Custom features and behaviors
+│   │   ├── crom-bring-to-front-command.ts
+│   │   ├── crom-context-menu-item-provider.ts
+│   │   ├── crom-freeform-snapper.ts
+│   │   ├── feedback.tsx
+│   │   └── transformation-action-handler.ts
+│   ├── crom-diagram-module.ts   # Main DI configuration
+│   ├── edge-views.tsx           # Edge rendering components
+│   ├── model.ts                 # Client-side model classes
+│   ├── node-views.tsx           # Node rendering components
+│   └── index.ts
+└── package.json
+```
+
+### CROM Command Contribution (`client/packages/crom-command-contribution/`)
+
+**Purpose**: Theia-specific command implementations
+
+```text
+crom-command-contribution/
+├── src/
+│   ├── commands/
+│   │   ├── new-diagram-command.ts      # New diagram command definition
+│   │   └── transformation-command.ts   # Transformation command definition
+│   ├── theia/
+│   │   └── crom-command-contribution.ts # Theia command handlers
+│   └── index.ts
+└── package.json
+```
+
+### CROM VS Code Commands (`client/packages/crom-vscode-commands/`)
+
+**Purpose**: VS Code-specific command implementations
+
+```text
+crom-vscode-commands/
+├── src/
+│   ├── crom-command-contribution.ts    # VS Code command handlers
+│   └── index.ts
+└── package.json
+```
+
+## Theia Integration (`client/crom-theia/`)
+
+**Purpose**: Complete Theia integration including browser app and extension
+
+### Browser Application (`client/crom-theia/crom-browser-app/`)
+
+**Purpose**: Standalone Theia application with embedded CROM editor
+
+```text
+crom-browser-app/
+├── lib/                       # Compiled TypeScript output
+├── src-gen/                   # Generated Theia application code
+├── gen-webpack.config.js      # Generated Webpack configuration
+├── package.json               # Application dependencies
+└── webpack.config.js          # Webpack configuration
+```
+
+### Extension (`client/crom-theia/extension/`)
+
+**Purpose**: Theia extension providing CROM diagram editing capabilities
+
+```text
+extension/
+├── src/
+│   ├── browser/               # Frontend Theia extension code
+│   │   ├── diagram/
+│   │   │   └── crom-diagram-configuration.ts
+│   │   └── frontend-module.ts
+│   ├── common/                # Shared interfaces and types
+│   │   └── crom-language.ts
+│   └── node/                  # Backend Theia extension code
+│       ├── backend-module.ts
+│       └── glsp-server-contribution.ts
+└── package.json               # Extension package configuration
+```
+
+### Key Features
+
+-   File association for `.crom` files
+-   Integration with Theia's file explorer
+-   Menu contributions via `crom-command-contribution` package
+-   Backend service for GLSP server communication
+-   New diagram creation command
+-   Model transformation command
+
+## VS Code Extension (`client/crom-vscode/`)
+
+**Purpose**: Complete VS Code integration with extension and webview components
+
+### Extension (`client/crom-vscode/extension/`)
+
+```text
+extension/
+├── dist/                    # Compiled and packaged extension code
+├── src/                     # Extension source code
+│   ├── crom-editor-provider.ts  # Custom editor provider
+│   └── crom-extension.ts        # Main extension entry point
+├── crom-vscode.vsix         # Packaged extension
+├── package.json             # VS Code extension manifest
+├── tsconfig.json            # TypeScript configuration
+└── webpack.config.js        # Webpack configuration
+```
+
+### Webview (`client/crom-vscode/webview/`)
+
+```text
+webview/
+├── dist/                    # Compiled and packaged webview code
+├── src/                     # Webview source code
+│   ├── app.ts               # Webview application setup
+│   └── index.ts             # Entry point
+├── package.json             # Webview dependencies
+├── tsconfig.json            # TypeScript configuration
+└── webpack.config.js        # Webpack configuration
+```
+
+### Key Features
+
+-   Native VS Code extension experience
+-   Custom editor for `.crom` files via editor provider
+-   Integrated debugging support
+-   Command palette integration via `crom-vscode-commands` package
+-   New diagram creation command
+-   Model transformation command
+-   WebSocket communication with GLSP server
+
+## Example Workspace (`client/workspace/`)
+
+**Purpose**: Empty example files and workspace configuration for testing
+
+```text
+workspace/
+├── base.crom                     # Empty base CROM file
+└── base.notation                 # Empty base notation data
+```
+
+## Documentation (`documentation/`)
+
+**Purpose**: Comprehensive project documentation
+
+```text
+documentation/
+├── media/                    # Screenshots and demos
+├── presentations/            # Project presentations
+└── *.md                     # Various documentation files
+```
+
+## Build System
+
+### Cross-Platform Build Scripts
+
+-   **`build.ps1`**: PowerShell script for Windows
+-   **`build.sh`**: Bash script for Linux/macOS
+
+### Build Targets
+
+-   **`server`**: Build Java GLSP server only
+-   **`client`**: Build all client applications
+-   **`clean`**: Clean all build artifacts
+-   **Default**: Build both server and client
+
+### Package Management
+
+-   **Server**: Maven for Java dependencies and build lifecycle
+-   **Client**: Yarn workspaces for monorepo management
+-   **Lerna**: Additional monorepo tooling for TypeScript packages
+
+## Development Workflow
+
+### IDE Configurations
+
+-   **IntelliJ IDEA**: Pre-configured run configurations in `.idea/`
+-   **VS Code**: Launch configurations in `.vscode/launch.json`
+
+### Development Modes
+
+-   **Embedded Server**: GLSP server runs within the client application
+-   **External Server**: Separate server process for debugging
+
+## Key Architecture Decisions
+
+### Monorepo Structure
+
+-   **Advantages**: Shared dependencies, consistent versioning, simplified builds
+-   **Tools**: Lerna for package management, Yarn workspaces for dependency resolution
+
+### Modular Client Design
+
+-   **Shared Core**: `crom-sprotty` package contains common diagram logic
+-   **IDE-Specific Extensions**: Separate packages for Theia and VS Code integration
+-   **Reusable Components**: Model classes, views, and features shared across platforms
+
+This architecture enables independent development of components while maintaining integration consistency across different IDE platforms and deployment scenarios.

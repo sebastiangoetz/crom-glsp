@@ -1,0 +1,36 @@
+[% import "roleType.egl"; %]
+[% 
+@template
+operation RoleGroup createRoleGroup(lower: Integer, upper: Integer) { %]
+@newDynamicTeam [%= self.name %] begin
+    @IDAttribute [%= self.name.firstToLowerCase() + "Id" %]::Int32
+    @minPlayers [% if (lower >= 0) { %][%= lower %][% } else { %]Inf[% } %] 
+    @maxPlayers [% if (upper >= 0) { %][%= upper %][% } else { %]Inf[% } %][% if (upper == 0 or upper == 1) { %][%= "\t" %]# TODO: Minimum Number of Players must be at least 2.[% } %]
+
+    [% if (self.elements.size() < 2) { %]
+    # TODO: A dynamic team must have at least two roles.
+    [% } %]
+    [% for (role in self.elements) { 
+        if (role.isTypeOf(AbstractRoleRef)) {
+            role = role.ref;
+        } 
+        if (role.isTypeOf(RoleType)) { %]
+    [%= role.createRoleType(self.lower, self.upper) %]
+        [% } else if (role.isTypeOf(RoleGroup)) { %]
+    [%= role.createRoleGroupLink() %]
+        [% } 
+    } %]
+[%= "end\n" %]
+[% } %]
+[% 
+@template
+operation RoleGroup createRoleGroupLink(lower: Integer, upper: Integer) { %]
+@role [%= self.name %]Role << [%= self.name %] [%= getMultiplicity(lower, upper) %] begin
+[%= "\tend\n" %]
+[% } %]
+[% 
+@template
+operation RoleGroup createRoleGroupLink() { %]
+@role [%= self.name %]Role << [%= self.name %] [%= getMultiplicity(self.lower, self.upper) %] begin
+[%= "\tend\n" %]
+[% } %]

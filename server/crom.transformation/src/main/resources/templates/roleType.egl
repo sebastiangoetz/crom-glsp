@@ -1,0 +1,58 @@
+[% import "attribute.egl"; %]
+[% import "operation.egl"; %]
+[% import "relationship.egl"; %]
+[% import "fulfillment.eol"; %]
+[% 
+@template
+operation RoleType createRoleType(lower: Integer, upper: Integer) { %]
+@role [%= self.name %][% 
+      if (self.getFillerNames() != "") { %] << [%= self.getFillerNames() %][% } else { %] << Any[% }
+      if (self.getSubTypeNames().size() > 0) { %] <: Abstract[%= self.name %][% }  else if (self.getSuperTypeName() != "") { %] <: Abstract[%= self.getSuperTypeName() %][% } 
+      %] [%= " " + getMultiplicity(lower, upper) %] begin
+   [% for (attribute in self.getSuperTypeAttributes()) { %]
+   [%= attribute.createAttribute() %]
+   [% } %]
+   [% for (attribute in self.attributes) { %]
+   [%= attribute.createAttribute() %]
+   [% } %]
+   [% for (relationship in self.outgoing.select(r | r.isTypeOf(Relationship))) { %]
+   [%= relationship.createRelationshipAttribute(true) %]
+   [% } %]
+   [% for (relationship in self.incoming.select(r | r.isTypeOf(Relationship))) { %]
+   [%= relationship.createRelationshipAttribute(false) %]
+   [% } %]
+[% if (self.attributes.size() == 0 
+      and self.outgoing.select(r | r.isTypeOf(Relationship)).size() == 0 
+      and self.incoming.select(r | r.isTypeOf(Relationship)).size() == 0) { %]
+[%= "\tend\n" %]
+[% } else { %]
+[%= "end\n" %]
+[% } %]
+[% } %]
+
+[% 
+@template
+operation RoleType createRoleType() { %]
+@role [%= self.name %][% 
+      if (self.getFillerNames() != "") { %] << [%= self.getFillerNames() %][% } else { %] << Any[% }
+      if (self.getSubTypeNames().size() > 0) { %] <: Abstract[%= self.name %][% }  else if (self.getSuperTypeName() != "") { %] <: Abstract[%= self.getSuperTypeName() %][% } 
+      %] [%= " " + getMultiplicity(0, -1) %] begin   [% for (attribute in self.getSuperTypeAttributes()) { %]
+   [%= attribute.createAttribute() %]
+   [% } %]
+   [% for (attribute in self.attributes) { %]
+   [%= attribute.createAttribute() %]
+   [% } %]
+   [% for (relationship in self.outgoing.select(r | r.isTypeOf(Relationship))) { %]
+   [%= relationship.createRelationshipAttribute(true) %]
+   [% } %]
+   [% for (relationship in self.incoming.select(r | r.isTypeOf(Relationship))) { %]
+   [%= relationship.createRelationshipAttribute(false) %]
+   [% } %]
+[% if (self.attributes.size() == 0 
+      and self.outgoing.select(r | r.isTypeOf(Relationship)).size() == 0 
+      and self.incoming.select(r | r.isTypeOf(Relationship)).size() == 0) { %]
+[%= "\tend\n" %]
+[% } else { %]
+[%= "end\n" %]
+[% } %]
+[% } %]

@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Theia: Launch CROM (External GLSP Server)" type="NodeJSConfigurationType" application-parameters="--port=3000 --no-cluster --GLSP_SERVER_PORT=5007 --glspDebug --root-dir=&quot;$PROJECT_DIR$/client/workspace&quot;" path-to-js-file="$PROJECT_DIR$/client/crom-theia/crom-browser-app/lib/backend/main.js" working-dir="$PROJECT_DIR$/client/crom-theia/crom-browser-app/lib/backend">
+    <envs>
+      <env name="NODE_ENV" value="&quot;development&quot;" />
+    </envs>
+    <EXTENSION ID="com.intellij.lang.javascript.buildTools.npm.rc.StartBrowserRunConfigurationExtension">
+      <browser start="true" url="http://localhost:3000/" />
+    </EXTENSION>
+    <method v="2" />
+  </configuration>
+</component>

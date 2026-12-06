@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/server/crom.glsp/crom.glsp.iml" filepath="$PROJECT_DIR$/server/crom.glsp/crom.glsp.iml" />
+      <module fileurl="file://$PROJECT_DIR$/server/crom.metamodel/crom.metamodel.iml" filepath="$PROJECT_DIR$/server/crom.metamodel/crom.metamodel.iml" />
+      <module fileurl="file://$PROJECT_DIR$/server/crom.transformation/crom.transformation.iml" filepath="$PROJECT_DIR$/server/crom.transformation/crom.transformation.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/mapr-nick-ruider.iml" filepath="$PROJECT_DIR$/.idea/mapr-nick-ruider.iml" />
+    </modules>
+  </component>
+</project>

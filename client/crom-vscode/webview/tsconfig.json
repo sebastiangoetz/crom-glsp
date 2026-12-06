@@ -1,0 +1,15 @@
+{
+  "extends": "@eclipse-glsp/ts-config/tsconfig.json",
+  "compilerOptions": {
+    "composite": true,
+    "ignoreDeprecations": "6.0",
+    "rootDir": "src",
+    "outDir": "lib"
+  },
+  "include": ["src"],
+  "references": [
+    {
+      "path": "../../packages/crom-sprotty"
+    }
+  ]
+}

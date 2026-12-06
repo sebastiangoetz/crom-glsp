@@ -1,0 +1,31 @@
+[% import "attribute.egl"; %]
+[% import "operation.egl"; %]
+[% import "inheritance.eol"; %]
+[% 
+@template
+operation NaturalType createNaturalType() { %]
+[% 
+   /* 
+     Rules implemented:
+     - If this type has subtypes -> emit an abstract type and a struct.
+     - If this type is a subtype -> emit a struct <: SuperType and include the fields of all attributes from the inheritance hierarchy.
+   */
+%]
+[% if (self.getSubTypeNames().size() > 0) { %]
+abstract type Abstract[%= self.name %][% if (self.getSuperTypeName() != "") { %] <: Abstract[%= self.getSuperTypeName() %][% } %] end
+
+[% } %]
+struct [%= self.name %][% if (self.getSubTypeNames().size() > 0) { %] <: Abstract[%= self.name %][% }  else if (self.getSuperTypeName() != "") { %] <: Abstract[%= self.getSuperTypeName() %][% } %] 
+   [% for (attribute in self.getSuperTypeAttributes()) { %]
+   [%= attribute.createAttribute() %]
+   [% } %]
+   [% for (attribute in self.attributes) { %]
+   [%= attribute.createAttribute() %]
+   [% } %]
+end
+[% for (op in self.operations) { %]
+
+[%= op.createOperation(self) %]
+[% } %]
+[%= "\n" %]
+[% } %]

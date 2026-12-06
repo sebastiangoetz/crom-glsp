@@ -1,0 +1,9 @@
+[%
+@template
+operation Relationship createRelationshipAttribute(outgoing: Boolean) { %]
+[% if (outgoing) { %]
+[%= self.second.holder.name.firstToLowerCase() %]::[%= self.second.holder.name %]
+[% } else { %]
+[%= self.first.holder.name.firstToLowerCase() %]::[%= self.first.holder.name %]
+[% } %]
+[% } %]

@@ -1,0 +1,274 @@
+/****************************************************************************
+ *
+ * Copyright © 2025 Nick Ruider. All rights reserved.
+ * This work is licensed under the terms of the MIT license.
+ * For a copy, see <https://opensource.org/licenses/MIT>.
+ *
+ ****************************************************************************/
+
+/*
+ * SVG border for the Sprotty diagram area.
+ * Visually separates the diagram from the rest of the UI.
+ */
+svg {
+    border-style: solid;
+    border-width: 1px;
+    border-color: lightgrey;
+    fill: transparent;
+}
+
+/*
+ * Sprotty node, component, and label fill.
+ * Uses context-fill so Sprotty can dynamically set colors.
+ */
+.sprotty-node,
+.sprotty-comp,
+.sprotty-label,
+.sprotty-edge {
+    fill: context-fill;
+}
+
+/*
+ * Default font size for all text in Sprotty diagrams.
+ * Ensures consistent text appearance.
+ */
+.sprotty text {
+    font-size: 12px;
+    color: black;
+    fill: black;
+}
+
+/*
+ * Node appearance for different node types.
+ * These classes are set for specific node types.
+ */
+.natural-type-node > .sprotty-node,
+.data-type-node > .sprotty-node {
+    fill: white;
+    stroke: black;
+    stroke-width: 1px;
+}
+
+.compartment-type-node > .sprotty-node {
+    fill: #f5d77f;
+    stroke: black;
+    stroke-width: 1px;
+}
+
+.role-type-node > .sprotty-node {
+    fill: #e3e3e3;
+    stroke: black;
+    stroke-width: 1px;
+}
+
+.role-group-node > .sprotty-node {
+    fill: context-fill;
+    stroke: black;
+    stroke-width: 1px;
+    stroke-dasharray: 4, 2;
+}
+
+.sprotty-node.selected {
+    stroke-width: 2px !important;
+}
+
+.selection-feedback {
+    fill: none;
+    stroke: grey;
+    stroke-width: 0;
+}
+
+.selection-feedback.selected {
+    stroke-width: 0.5;
+}
+
+/*
+ * Label styles for node titles.
+ * Used to highlight important text in nodes.
+ */
+.bold-title {
+    font-size: 14px !important;
+    font-weight: bold;
+}
+
+.cursive-title {
+    font-size: 14px !important;
+    font-weight: normal;
+    font-style: italic;
+}
+
+.bold-cursive-title {
+    font-size: 14px !important;
+    font-weight: bold;
+    font-style: italic;
+}
+
+.filler-label {
+    font-size: 4px !important;
+}
+
+/*
+ * Separator line inside nodes.
+ * Used to visually separate compartments or sections.
+ */
+.separator-line {
+    stroke: black;
+    stroke-width: 1px;
+}
+
+.inheritance-edge,
+.fulfillment-edge,
+.association-edge,
+.role-implication-edge,
+.role-equivalence-edge,
+.role-prohibition-edge,
+.intra-constraint-edge {
+    stroke: black !important;
+    stroke-width: 2px;
+}
+
+.role-implication-edge,
+.role-equivalence-edge,
+.role-prohibition-edge,
+.intra-constraint-edge {
+    stroke-dasharray: 6;
+}
+
+.triangle {
+    stroke: black !important;
+    stroke-dasharray: 0 !important;
+}
+
+.inheritance-edge .triangle,
+.role-implication-edge .triangle,
+.role-equivalence-edge .triangle {
+    fill: white;
+}
+
+.fulfillment-edge .triangle {
+    fill: black;
+}
+
+.role-prohibition-edge .triangle {
+    fill: white;
+}
+
+.edge-label {
+    font-size: 8px !important;
+    font-weight: normal;
+    text-anchor: start !important;
+}
+
+.part-amount-label {
+    font-size: 8px !important;
+    font-weight: normal;
+    text-anchor: middle !important;
+}
+
+.crom-context-menu {
+    position: fixed;
+    z-index: 2147483647;
+    min-width: 190px;
+    padding: 4px;
+    border: 1px solid var(--vscode-menu-border, #454545);
+    border-radius: 4px;
+    background: var(--vscode-menu-background, #252526);
+    box-shadow: 0 4px 12px rgb(0 0 0 / 35%);
+    color: var(--vscode-menu-foreground, #cccccc);
+    font: 13px var(--vscode-font-family, sans-serif);
+    outline: none;
+}
+
+.crom-context-menu-item {
+    display: block;
+    width: 100%;
+    padding: 6px 12px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.crom-context-menu-item:hover:not(:disabled),
+.crom-context-menu-item:focus-visible {
+    background: var(--vscode-menu-selectionBackground, #094771);
+    color: var(--vscode-menu-selectionForeground, #ffffff);
+    outline: none;
+}
+
+.crom-context-menu-item:disabled {
+    color: var(--vscode-disabledForeground, #888888);
+    cursor: default;
+}
+
+.crom-context-menu-separator {
+    height: 1px;
+    margin: 4px;
+    background: var(--vscode-menu-separatorBackground, #454545);
+}
+
+.crom-color-picker-backdrop {
+    position: fixed;
+    z-index: 2147483647;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgb(0 0 0 / 35%);
+}
+
+.crom-color-picker-dialog {
+    display: flex;
+    min-width: 260px;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+    border: 1px solid var(--vscode-menu-border, #454545);
+    border-radius: 6px;
+    background: var(--vscode-menu-background, #252526);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 45%);
+    color: var(--vscode-menu-foreground, #cccccc);
+    font: 13px var(--vscode-font-family, sans-serif);
+}
+
+.crom-color-picker-dialog h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.crom-color-picker-input {
+    width: 100%;
+    height: 40px;
+    padding: 2px;
+    border: 1px solid var(--vscode-input-border, #3c3c3c);
+    background: var(--vscode-input-background, #3c3c3c);
+    cursor: pointer;
+}
+
+.crom-color-picker-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.crom-color-picker-buttons button {
+    min-width: 72px;
+    padding: 5px 12px;
+    border: 1px solid var(--vscode-button-border, transparent);
+    border-radius: 2px;
+    background: var(--vscode-button-secondaryBackground, #3a3d41);
+    color: var(--vscode-button-secondaryForeground, #ffffff);
+    font: inherit;
+    cursor: pointer;
+}
+
+.crom-color-picker-buttons .crom-color-picker-apply {
+    background: var(--vscode-button-background, #0e639c);
+    color: var(--vscode-button-foreground, #ffffff);
+}
+
+.crom-color-picker-buttons button:hover {
+    filter: brightness(1.15);
+}

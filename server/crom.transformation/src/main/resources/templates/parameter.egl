@@ -1,0 +1,3 @@
+[% 
+@template
+operation Parameter createParameter() { %][%= self.name %]::[%= getJuliaType(self.type) %][% } %]

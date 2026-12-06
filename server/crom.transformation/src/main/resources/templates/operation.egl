@@ -1,0 +1,27 @@
+[% import "parameter.egl"; %]
+[%
+@template
+operation Operation createOperation(parentType) { 
+    var parentTypeName = parentType.name;
+    var parentTypeName = parentType.name;
+    if (parentType.getSubTypeNames().size() > 0) {
+        parentTypeName = "Abstract" + parentTypeName;
+    }
+    var parentParam = "self::" + parentTypeName;
+    var paramList = "";
+    for (param in self.params) {
+        if (paramList.length() > 0) {
+            paramList = paramList + ", ";
+        }
+        paramList = paramList + param.createParameter();
+    }
+
+    var fullParams = parentParam;
+    if (self.params.size() > 0) {
+        fullParams = fullParams + ", " + paramList;
+    }
+%]
+function [%= self.name %]([%= fullParams %])::[%= getJuliaType(self.type) %]
+    #= TODO: function implementation =#
+end
+[% } %]

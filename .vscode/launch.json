@@ -1,0 +1,144 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Launch CROM GLSP Server",
+      "request": "launch",
+      "mainClass": "de.tu_dresden.inf.st.crom.glsp.launch.CromServerLauncher",
+      "projectName": "crom.glsp",
+      "args": [
+        "--port",
+        "5007"
+      ]
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Theia: Launch CROM Backend (Embedded GLSP Server)",
+      "program": "${workspaceRoot}/client/crom-theia/crom-browser-app/lib/backend/main.js",
+      "args": [
+        "--port=3000",
+        "--no-cluster",
+        "--GLSP_SERVER_PORT=5007",
+        "--app-project-path=${workspaceRoot}/client/crom-theia/crom-browser-app",
+        "--root-dir=${workspaceRoot}/client/workspace"
+      ],
+      "env": {
+        "NODE_ENV": "development"
+      },
+      "sourceMaps": true,
+      "outFiles": [
+        "${workspaceRoot}/client/node_modules/@theia/*/lib/**/*.js",
+        "${workspaceRoot}/client/node_modules/@eclipse-glsp/*/lib/**/*.js",
+        "${workspaceRoot}/client/crom-theia/crom-browser-app/lib/**/*.js",
+        "${workspaceRoot}/client/crom-theia/extension/lib/**/*.js"
+      ],
+      "smartStep": true,
+      "internalConsoleOptions": "openOnSessionStart",
+      "outputCapture": "std"
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Theia: Launch CROM Backend (External GLSP Server)",
+      "program": "${workspaceRoot}/client/crom-theia/crom-browser-app/lib/backend/main.js",
+      "args": [
+        "--port=3000",
+        "--no-cluster",
+        "--GLSP_SERVER_PORT=5007",
+        "--glspDebug",
+        "--app-project-path=${workspaceRoot}/client/crom-theia/crom-browser-app",
+        "--root-dir=${workspaceRoot}/client/workspace"
+      ],
+      "env": {
+        "NODE_ENV": "development"
+      },
+      "sourceMaps": true,
+      "outFiles": [
+        "${workspaceRoot}/client/node_modules/@theia/*/lib/**/*.js",
+        "${workspaceRoot}/client/node_modules/@eclipse-glsp/*/lib/**/*.js",
+        "${workspaceRoot}/client/crom-theia/crom-browser-app/lib/**/*.js",
+        "${workspaceRoot}/client/crom-theia/extension/lib/**/*.js"
+      ],
+      "smartStep": true,
+      "internalConsoleOptions": "openOnSessionStart",
+      "outputCapture": "std"
+    },
+    {
+      "name": "Theia: Launch CROM Frontend",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:3000/",
+      "sourceMaps": true,
+      "webRoot": "${workspaceRoot}/client/crom-theia/crom-browser-app"
+    },
+    {
+      "name": "VS Code: Launch CROM Extension (Embedded GLSP Server)",
+      "type": "extensionHost",
+      "request": "launch",
+      "runtimeExecutable": "${execPath}",
+      "args": [
+        "${workspaceFolder}/client/workspace",
+        "--extensionDevelopmentPath=${workspaceFolder}/client/crom-vscode/extension"
+      ],
+      "outFiles": [
+        "${workspaceFolder}/client/crom-vscode/extension/dist/*.js",
+        "${workspaceFolder}/client/crom-vscode/extension/lib/**/*.js",
+        "${workspaceFolder}/client/node_modules/@eclipse-glsp/**/*.js"
+      ],
+      "sourceMaps": true,
+      "sourceMapPathOverrides": {
+        "webpack://client-vscode/(.+)": "${workspaceFolder}/client/crom-vscode/extension/$1"
+      }
+    },
+    {
+      "name": "VS Code: Launch CROM Extension (External GLSP Server)",
+      "type": "extensionHost",
+      "request": "launch",
+      "runtimeExecutable": "${execPath}",
+      "args": [
+        "${workspaceFolder}/client/workspace",
+        "--extensionDevelopmentPath=${workspaceFolder}/client/crom-vscode/extension"
+      ],
+      "outFiles": [
+        "${workspaceFolder}/client/crom-vscode/extension/dist/*.js",
+        "${workspaceFolder}/client/node_modules/@eclipse-glsp/**/*.js"
+      ],
+      "sourceMaps": true,
+      "sourceMapPathOverrides": {
+        "webpack://client-vscode/(.+)": "${workspaceFolder}/client/crom-vscode/extension/$1"
+      },
+      "env": {
+        "GLSP_SERVER_DEBUG": "true",
+        "GLSP_SERVER_PORT": "5007"
+      }
+    },
+    {
+      "name": "Install CROM VS Code Extension",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": [
+        "${workspaceFolder}/client/workspace",
+        "--extensionDevelopmentPath=${workspaceFolder}/client/crom-vscode/extension"
+      ],
+      "preLaunchTask": "Install CROM VS Code Extension"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Theia: Launch CROM Theia Frontend & Backend with embedded GLSP Server",
+      "configurations": [
+        "Theia: Launch CROM Backend (Embedded GLSP Server)",
+        "Theia: Launch CROM Frontend"
+      ]
+    },
+    {
+      "name": "VS Code: Launch CROM extension with external GLSP Server",
+      "configurations": [
+        "Launch CROM GLSP Server",
+        "VS Code: Launch CROM Extension (External GLSP Server)"
+      ]
+    }
+  ]
+}
