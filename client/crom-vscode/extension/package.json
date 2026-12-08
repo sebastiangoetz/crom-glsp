@@ -1,7 +1,7 @@
 {
   "name": "crom-vscode-extension",
   "displayName": "CROM GLSP Diagram Editor",
-  "version": "0.0.4",
+  "version": "1.0.0",
   "private": true,
   "description": "Extension for Compartment Role Object Models GLSP diagrams",
   "categories": [
@@ -9,16 +9,21 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://git-st.inf.tu-dresden.de/stgroup/student-projects/2025/mapr-nick-ruider.git"
+    "url": "https://github.com/crom-glsp/crom-vscode.git"
   },
   "author": {
-    "name": "Nick Ruider"
+    "name": "Nick Ruider, Sebastian Götz"
   },
   "contributors": [
     {
       "name": "Nick Ruider",
       "email": "nick.ruider@mailbox.tu-dresden.de",
       "url": "https://github.com/xXNicksdaXx"
+    },
+    {
+      "name": "Sebastian Götz",
+      "email": "sebastian.goetz1@tu-dresden",
+      "url": "http://st.inf.tu-dresden.de/sgoetz"
     }
   ],
   "publisher": "NickRuider",
@@ -59,8 +64,7 @@
       {
         "command": "crom.newDiagram",
         "title": "New Compartment Role Object Model",
-        "category": "CROM",
-        "enablement": "activeCustomEditorId == 'crom.glspDiagram'"
+        "category": "CROM"
       },
       {
         "command": "crom.duplicateDiagram",
